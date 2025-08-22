@@ -1,0 +1,28 @@
+<div *ngIf="product as p; else loading" class="container">
+	<div class="gallery">
+		<img [src]="p.images[0].url" [alt]="p.images[0].alt || p.name" />
+		<div class="thumbs">
+			<img *ngFor="let img of p.images" [src]="img.url" [alt]="img.alt" />
+		</div>
+	</div>
+	<div class="details">
+		<h1>{{ p.name }}</h1>
+		<p class="price">${{ p.price }}</p>
+		<div class="specs">
+			<div><strong>Brand:</strong> {{ p.specs.brand }}</div>
+			<div><strong>CPU:</strong> {{ p.specs.processor }}</div>
+			<div><strong>RAM:</strong> {{ p.specs.ramGb }} GB</div>
+			<div><strong>Storage:</strong> {{ p.specs.storage }}</div>
+			<div *ngIf="p.specs.gpu"><strong>GPU:</strong> {{ p.specs.gpu }}</div>
+		</div>
+		<div class="actions">
+			<button mat-raised-button color="primary">Add to Cart</button>
+			<a mat-stroked-button routerLink="/products">Back to Products</a>
+		</div>
+	</div>
+</div>
+
+<ng-template #loading>
+  <div style="padding:24px; text-align:center;">Loading product...</div>
+</ng-template>
+

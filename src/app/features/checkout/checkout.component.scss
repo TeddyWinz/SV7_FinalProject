@@ -1,0 +1,5 @@
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+fieldset { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #e5e7eb; }
+.full { width: 100%; }
+

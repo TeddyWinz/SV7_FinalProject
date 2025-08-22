@@ -1,0 +1,9 @@
+.container { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px; }
+.gallery { display: grid; gap: 12px; }
+.gallery img { width: 100%; border-radius: 12px; background: #f3f4f6; }
+.thumbs { display: flex; gap: 8px; }
+.thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.price { font-size: 1.5rem; font-weight: 700; margin: 8px 0; }
+.specs { display: grid; gap: 4px; margin: 12px 0; }
+.actions { display: flex; gap: 12px; margin-top: 12px; }
+

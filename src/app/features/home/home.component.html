@@ -1,0 +1,86 @@
+<section class="banner">
+	<div class="hero">
+		<h1>Power your next build</h1>
+		<p>Premium laptops and desktops tuned for creators and gamers. Free shipping over $1000.</p>
+		<div class="actions">
+			<a mat-flat-button color="primary" routerLink="/products">Shop Now</a>
+			<a mat-stroked-button color="accent" routerLink="/products" [queryParams]="{ sort: 'newest' }">View Deals</a>
+		</div>
+		<div class="badges">
+			<span>Free Shipping</span>
+			<span>2-Year Warranty</span>
+			<span>24/7 Support</span>
+		</div>
+	</div>
+</section>
+
+<section class="brands" *ngIf="allBrands.length">
+	<h2>Brands We Carry</h2>
+	<div class="brands-marquee">
+		<div class="track">
+			<div class="brand-card" *ngFor="let b of allBrands">
+				<img class="logo" [src]="(brandLogos[b.name] || 'https://via.placeholder.com/64?text=' + b.name)" [alt]="b.name" />
+			</div>
+			<div class="brand-card" *ngFor="let b of allBrands">
+				<img class="logo" [src]="(brandLogos[b.name] || 'https://via.placeholder.com/64?text=' + b.name)" [alt]="b.name" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="benefits" *ngIf="benefits.length">
+	<div class="grid">
+		<div class="item" *ngFor="let b of benefits">
+			<h3>{{ b.title }}</h3>
+			<p>{{ b.description }}</p>
+		</div>
+	</div>
+</section>
+
+<section class="featured mat-elevation-z2" *ngIf="featured.length">
+	<h2>Featured</h2>
+	<div class="grid">
+		<div class="card" *ngFor="let p of featured">
+			<div class="img" [style.backgroundImage]="'url(' + (p.images[0].url || '') + ')'" style="background-size:cover; cursor:pointer" (click)="goToDetail(p)"></div>
+			<div class="info">
+				<h3 style="cursor:pointer" (click)="goToDetail(p)">{{ p.name }}</h3>
+				<p class="price">${{ p.price }} <span *ngIf="getQty(p) > 0" class="in-cart">• In cart: {{ getQty(p) }}</span></p>
+				<div class="actions">
+					<button mat-stroked-button color="primary" (click)="addToCart(p)" [disabled]="getQty(p) > 0">
+						{{ getQty(p) > 0 ? ('In Cart (' + getQty(p) + ')') : 'Add to Cart' }}
+					</button>
+					<button mat-button color="primary" (click)="goToDetail(p)">Details</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="arrivals mat-elevation-z2" *ngIf="arrivals.length">
+	<h2>New Arrivals</h2>
+	<div class="grid">
+		<div class="card" *ngFor="let p of arrivals">
+			<div class="img" [style.backgroundImage]="'url(' + (p.images[0].url || '') + ')'" style="background-size:cover; cursor:pointer" (click)="goToDetail(p)"></div>
+			<div class="info">
+				<h3 style="cursor:pointer" (click)="goToDetail(p)">{{ p.name }}</h3>
+				<p class="price">${{ p.price }}</p>
+				<button mat-stroked-button color="primary" (click)="goToDetail(p)">Details</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="categories">
+	<h2>Shop by Category</h2>
+	<div class="chips">
+		<a mat-stroked-button color="primary" routerLink="/products" [queryParams]="{category: 'laptops'}">Laptops</a>
+		<a mat-stroked-button color="primary" routerLink="/products" [queryParams]="{category: 'desktops'}">Desktops</a>
+		<a mat-stroked-button color="primary" routerLink="/products" [queryParams]="{category: 'accessories'}">Accessories</a>
+	</div>
+</section>
+
+<section class="promo mat-elevation-z2">
+	<h2>Holiday Promo</h2>
+	<p>Save up to 15% on select laptops and desktops.</p>
+	<a mat-flat-button color="accent" routerLink="/products">Shop Deals</a>
+</section>

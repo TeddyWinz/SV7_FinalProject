@@ -1,0 +1,54 @@
+<div class="container">
+	<aside class="filters">
+		<h3>Filters</h3>
+		<form>
+			<mat-form-field appearance="outline" class="full">
+				<mat-label>Brand</mat-label>
+				<input matInput placeholder="e.g., Apex" />
+			</mat-form-field>
+			<mat-form-field appearance="outline">
+				<mat-label>Min Price</mat-label>
+				<input matInput type="number" />
+			</mat-form-field>
+			<mat-form-field appearance="outline">
+				<mat-label>Max Price</mat-label>
+				<input matInput type="number" />
+			</mat-form-field>
+			<mat-form-field appearance="outline" class="full">
+				<mat-label>Processor</mat-label>
+				<input matInput placeholder="e.g., i7, Ryzen 7" />
+			</mat-form-field>
+			<mat-form-field appearance="outline">
+				<mat-label>RAM (GB)</mat-label>
+				<input matInput type="number" />
+			</mat-form-field>
+			<mat-form-field appearance="outline" class="full">
+				<mat-label>Storage</mat-label>
+				<input matInput placeholder="512GB SSD" />
+			</mat-form-field>
+		</form>
+	</aside>
+	<section class="results">
+		<div class="toolbar">
+			<mat-form-field appearance="outline">
+				<mat-label>Sort by</mat-label>
+				<mat-select>
+					<mat-option value="popularity">Popularity</mat-option>
+					<mat-option value="newest">Newest</mat-option>
+					<mat-option value="priceAsc">Price: Low to High</mat-option>
+					<mat-option value="priceDesc">Price: High to Low</mat-option>
+				</mat-select>
+			</mat-form-field>
+		</div>
+		<div class="grid">
+			<div class="card mat-elevation-z1" *ngFor="let p of products">
+				<div class="img" [style.backgroundImage]="'url(' + (p.images[0].url || '') + ')'" style="background-size:cover;"></div>
+				<div class="info">
+					<h3>{{ p.name }}</h3>
+					<p class="price">${{ p.price }}</p>
+					<a mat-stroked-button color="primary" [routerLink]="['/products', p.id]">View</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
